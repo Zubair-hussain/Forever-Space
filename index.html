@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Forever — Your space for everything you are</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f6f3;
+    --light-gray: #f0eeeb;
+    --gray: #9b9b9b;
+    --dark: #1a1a1a;
+    --green: #43b89c;
+    --green-light: #e8f8f4;
+    --pink: #f4a7b9;
+    --yellow: #f9e04b;
+    --blue: #4a90d9;
+    --purple: #9b6bde;
+    --orange: #f4821f;
+    --radius: 18px;
+    --font-head: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 48px;
+    position: sticky;
+    top: 0;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo-icon {
+    width: 32px; height: 32px;
+    background: var(--dark);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 18px; height: 18px; fill: white; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--dark); font-size: 0.9rem; font-weight: 500; opacity: 0.75; transition: opacity .2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta { display: flex; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 22px; border-radius: 999px; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; cursor: pointer; text-decoration: none; border: none; transition: all .2s; }
+  .btn-outline { background: transparent; border: 1.5px solid rgba(0,0,0,0.2); color: var(--dark); }
+  .btn-outline:hover { border-color: var(--dark); }
+  .btn-dark { background: var(--dark); color: white; }
+  .btn-dark:hover { background: #333; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-green:hover { background: #38a589; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 48px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--light-gray);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 0.8rem; font-weight: 500; color: var(--gray);
+    margin-bottom: 28px;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    color: var(--dark);
+  }
+  .hero h1 em { font-style: italic; color: var(--green); }
+  .hero p { font-size: 1.05rem; color: var(--gray); max-width: 440px; margin: 0 auto 32px; line-height: 1.65; }
+  .hero-actions { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 60px; }
+  .hero-note { font-size: 0.78rem; color: var(--gray); margin-top: 14px; }
+
+  /* FLOATING AVATARS */
+  .hero-floats {
+    position: relative;
+    height: 320px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .float-avatar {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .float-avatar img, .float-avatar .avatar-illus {
+    width: 100%; height: 100%; object-fit: cover;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+  /* Profile card in center */
+  .profile-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.1);
+    max-width: 380px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .profile-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .profile-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #43b89c, #9b6bde); flex-shrink: 0; }
+  .profile-name { font-weight: 700; font-size: 1rem; }
+  .profile-handle { font-size: 0.8rem; color: var(--gray); }
+  .profile-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .profile-link-box {
+    background: var(--light-gray);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.82rem; font-weight: 500;
+  }
+  .profile-link-box .icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+  /* Small floating cards */
+  .mini-card {
+    background: white;
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.1);
+    font-size: 0.78rem; font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .mini-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* TRUST STRIP */
+  .trust-strip {
+    background: var(--off-white);
+    padding: 48px 48px;
+    text-align: center;
+  }
+  .trust-strip p { font-size: 0.85rem; color: var(--gray); margin-bottom: 24px; font-weight: 500; }
+  .trust-avatars { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 14px; }
+  .trust-avatars .av {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 2.5px solid white;
+    margin-left: -10px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .trust-avatars .av:first-child { margin-left: 0; }
+
+  /* TWO COL FEATURES */
+  .two-col-features {
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .feat-box { display: flex; flex-direction: column; gap: 16px; }
+  .feat-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+  .feat-box h3 { font-family: var(--font-head); font-size: 1.45rem; font-weight: 700; line-height: 1.3; }
+  .feat-box p { color: var(--gray); line-height: 1.65; font-size: 0.95rem; }
+  .feat-img { border-radius: 16px; overflow: hidden; background: var(--light-gray); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
+
+  /* SOCIAL PROOF BANNER */
+  .social-proof {
+    background: var(--off-white);
+    padding: 60px 48px;
+    text-align: center;
+  }
+  .social-proof h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.25; max-width: 500px; margin: 0 auto 20px; }
+  .social-proof h2 em { font-style: italic; color: var(--green); }
+  .social-proof p { color: var(--gray); max-width: 480px; margin: 0 auto 36px; line-height: 1.65; }
+  .social-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+  .tag-pill { background: white; border-radius: 999px; padding: 8px 18px; font-size: 0.82rem; font-weight: 600; box-shadow: 0 2px 12px rgba(0,0,0,0.07); display: flex; align-items: center; gap: 8px; }
+
+  /* HERO FACE BANNER */
+  .face-banner {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    margin: 0 48px;
+    height: 320px;
+    background: linear-gradient(135deg, #2d5a4e 0%, #43b89c 100%);
+    display: flex; align-items: flex-end;
+    padding: 40px;
+  }
+  .face-banner-content { color: white; max-width: 400px; }
+  .face-banner-content h2 { font-family: var(--font-head); font-size: 2rem; font-weight: 700; line-height: 1.25; margin-bottom: 12px; }
+  .face-banner-content p { opacity: 0.8; font-size: 0.95rem; line-height: 1.6; }
+  .face-banner-img {
+    position: absolute;
+    right: 80px; top: 0; bottom: 0;
+    width: 280px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* FEATURES TRIO */
+  .features-trio {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .features-trio-header { text-align: center; margin-bottom: 52px; }
+  .features-trio-header h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 12px; }
+  .features-trio-header h2 em { font-style: italic; color: var(--green); }
+  .features-trio-header p { color: var(--gray); max-width: 440px; margin: 0 auto; }
+  .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .trio-card {
+    background: var(--off-white);
+    border-radius: 20px;
+    padding: 28px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .trio-card-img { border-radius: 12px; background: white; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .trio-card h4 { font-weight: 700; font-size: 1.05rem; }
+  .trio-card p { color: var(--gray); font-size: 0.875rem; line-height: 1.6; }
+
+  /* INTEGRATIONS */
+  .integrations {
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+  }
+  .integrations h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; margin-bottom: 12px; }
+  .integrations h2 em { font-style: italic; color: var(--green); }
+  .integrations p { color: var(--gray); max-width: 400px; margin: 0 auto 48px; }
+  .integrations-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .int-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+    background: white;
+    transition: transform .2s;
+    cursor: pointer;
+  }
+  .int-icon:hover { transform: scale(1.1); }
+
+  /* DESIGNED FOR */
+  .designed-for {
+    background: var(--off-white);
+    padding: 80px 48px;
+  }
+  .designed-for h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; text-align: center; margin-bottom: 8px; }
+  .designed-for h2 em { font-style: italic; color: var(--green); }
+  .designed-for .sub { text-align: center; color: var(--gray); margin-bottom: 48px; }
+  .designed-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .designed-card {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+  .designed-card-bg { width: 100%; height: 100%; object-fit: cover; }
+  .designed-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 40%, transparent);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 20px 18px;
+    color: white;
+  }
+  .designed-card-overlay h4 { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .designed-card-overlay p { font-size: 0.78rem; opacity: 0.8; line-height: 1.5; }
+
+  /* DECENTRALIZED */
+  .decentralized {
+    padding: 80px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .decentralized h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .decentralized h2 em { font-style: italic; color: var(--green); }
+  .decentralized p { color: var(--gray); line-height: 1.7; margin-bottom: 28px; }
+  .dec-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .dec-list li { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; font-weight: 500; }
+  .dec-list li .check { width: 20px; height: 20px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 0.7rem; flex-shrink: 0; }
+  .dec-visual { background: var(--light-gray); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 12px; }
+  .dec-bar { display: flex; align-items: center; gap: 12px; }
+  .dec-bar-label { font-size: 0.78rem; font-weight: 600; width: 70px; color: var(--gray); flex-shrink: 0; }
+  .dec-bar-track { flex: 1; height: 8px; background: white; border-radius: 99px; overflow: hidden; }
+  .dec-bar-fill { height: 100%; border-radius: 99px; background: var(--green); }
+
+  /* SUPPORTER */
+  .supporter {
+    background: var(--off-white);
+    padding: 80px 48px;
+    text-align: center;
+  }
+  .supporter h2 { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; margin-bottom: 12px; }
+  .supporter h2 em { font-style: italic; color: var(--green); }
+  .supporter > p { color: var(--gray); max-width: 440px; margin: 0 auto 48px; line-height: 1.65; }
+  .supporter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto 40px; }
+  .supporter-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: left;
+  }
+  .supporter-card .s-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .supporter-card h4 { font-weight: 700; margin-bottom: 8px; font-size: 1rem; }
+  .supporter-card p { color: var(--gray); font-size: 0.875rem; line-height: 1.6; }
+
+  /* WHY SETTLE */
+  .why-settle {
+    padding: 80px 48px;
+    text-align: center;
+    position: relative;
+  }
+  .why-settle h2 { font-family: var(--font-head); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.15; max-width: 500px; margin: 0 auto 20px; }
+  .why-settle h2 em { font-style: italic; color: var(--green); }
+  .why-settle p { color: var(--gray); max-width: 380px; margin: 0 auto 32px; }
+  .floating-photos {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .fp { position: absolute; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+
+  /* FAQ */
+  .faq {
+    background: var(--off-white);
+    padding: 80px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 0;
+  }
+  .faq-wrap { max-width: 900px; margin: 0 auto; }
+  .faq h2 { font-family: var(--font-head); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 700; margin-bottom: 40px; }
+  .faq-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .faq-item { margin-bottom: 28px; }
+  .faq-q { font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+  .faq-a { color: var(--gray); font-size: 0.875rem; line-height: 1.65; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 48px 40px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand { }
+  .footer-brand .logo { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; margin-bottom: 14px; display: block; }
+  .footer-brand p { font-size: 0.85rem; opacity: 0.5; line-height: 1.7; }
+  .footer-col h5 { font-size: 0.8rem; font-weight: 700; opacity: 0.5; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { text-decoration: none; color: rgba(255,255,255,0.7); font-size: 0.875rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; }
+  .footer-bottom p { font-size: 0.8rem; opacity: 0.4; }
+
+  /* AI SECTION (inline card) */
+  .ai-section {
+    padding: 40px 48px 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .ai-card {
+    background: linear-gradient(135deg, #f0faf7, #e8f8f4);
+    border-radius: 24px;
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .ai-card-content { flex: 1; }
+  .ai-card-content h3 { font-family: var(--font-head); font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; }
+  .ai-card-content p { color: var(--gray); font-size: 0.9rem; line-height: 1.65; margin-bottom: 20px; }
+  .ai-prompt { background: white; border-radius: 12px; padding: 14px 18px; font-size: 0.85rem; color: var(--gray); display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .ai-prompt input { border: none; outline: none; flex: 1; font-family: var(--font-body); font-size: 0.85rem; color: var(--dark); background: transparent; }
+  .ai-prompt button { background: var(--green); color: white; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: var(--font-body); }
+  .ai-response { margin-top: 14px; background: white; border-radius: 12px; padding: 16px 18px; font-size: 0.85rem; line-height: 1.6; min-height: 60px; color: var(--dark); box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: none; }
+  .ai-response.visible { display: block; }
+
+  /* ILLUSTRATION HELPERS */
+  .illus-person {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .card-illus {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; padding: 16px;
+  }
+  .card-illus .bar { height: 8px; border-radius: 4px; background: var(--green); opacity: 0.3; }
+  .card-illus .bar.filled { opacity: 1; }
+
+  /* SCROLL ANIMATION */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 48px 24px 40px; }
+    .two-col-features, .decentralized { grid-template-columns: 1fr; padding: 48px 24px; }
+    .trio-grid, .designed-cards { grid-template-columns: 1fr 1fr; }
+    .supporter-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .faq-cols { grid-template-columns: 1fr; }
+    .face-banner { margin: 0 24px; }
+    .features-trio { padding: 48px 24px; }
+    .designed-for { padding: 48px 24px; }
+    .integrations { padding: 48px 24px; }
+    .supporter { padding: 48px 24px; }
+    footer { padding: 48px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    Forever
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Features</a></li>
+    <li><a href="#">Creators</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Help</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-outline">Log in</a>
+    <a href="#" class="btn btn-dark">Get started free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span></span>Now in public beta — Join 2M+ creators</div>
+  <h1>Your <em>forever</em> space for everything you are.</h1>
+  <p>One beautiful link to share everything you create, sell, and are. Built for the internet generation.</p>
+  <div class="hero-actions">
+    <a href="#" class="btn btn-dark" style="font-size:1rem; padding:14px 32px;">Claim your forever link</a>
+  </div>
+  <div class="hero-note">Free forever · No credit card required</div>
+
+  <!-- Profile Card -->
+  <div style="margin-top: 48px; display: flex; justify-content: center; position: relative;">
+    <!-- Floating mini cards -->
+    <div class="mini-card" style="position:absolute; left: calc(50% - 340px); top: 10px; transform: rotate(-4deg);">
+      <div class="mini-dot" style="background:#43b89c;"></div>
+      +12k followers this week
+    </div>
+    <div class="mini-card" style="position:absolute; right: calc(50% - 340px); top: 10px; transform: rotate(3deg);">
+      <div class="mini-dot" style="background:#f4a7b9;"></div>
+      Bio link clicks ↑ 340%
+    </div>
+    <div class="mini-card" style="position:absolute; left: calc(50% - 360px); bottom: 20px; transform: rotate(2deg); font-size:.74rem;">
+      🎨 New portfolio live
+    </div>
+    <div class="mini-card" style="position:absolute; right: calc(50% - 360px); bottom: 20px; transform: rotate(-3deg); font-size:.74rem;">
+      💰 $2,400 earned today
+    </div>
+
+    <div class="profile-card fade-up visible">
+      <div class="profile-card-top">
+        <div class="profile-avatar"></div>
+        <div>
+          <div class="profile-name">Alex Rivera</div>
+          <div class="profile-handle">@alexrivera · Designer & Creator</div>
+        </div>
+      </div>
+      <div class="profile-links-grid">
+        <div class="profile-link-box">
+          <div class="icon" style="background:#fff0f0;">🎨</div>
+          <span>Portfolio</span>
+        </div>
+        <div class="profile-link-box">
+          <div class="icon" style="background:#f0f7ff;">📸</div>
+          <span>Instagram</span>
+        </div>
+        <div class="profile-link-box">
+          <div class="icon" style="background:#f0fff7;">🛍️</div>
+          <span>Shop</span>
+        </div>
+        <div class="profile-link-box">
+          <div class="icon" style="background:#fdf0ff;">🎵</div>
+          <span>Music</span>
+        </div>
+        <div class="profile-link-box" style="grid-column:1/-1;">
+          <div class="icon" style="background:#fffbe8;">📰</div>
+          <span>Latest Newsletter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination dots -->
+  <div style="display:flex; justify-content:center; gap:8px; margin-top:28px;">
+    <div style="width:8px;height:8px;border-radius:50%;background:var(--dark);"></div>
+    <div style="width:8px;height:8px;border-radius:50%;background:#ddd;"></div>
+    <div style="width:8px;height:8px;border-radius:50%;background:#ddd;"></div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+  <div class="trust-avatars">
+    <div class="av" style="background:linear-gradient(135deg,#43b89c,#2d5a4e);"></div>
+    <div class="av" style="background:linear-gradient(135deg,#f4a7b9,#e07a9a);"></div>
+    <div class="av" style="background:linear-gradient(135deg,#f9e04b,#e4a800);"></div>
+    <div class="av" style="background:linear-gradient(135deg,#4a90d9,#2460a7);"></div>
+    <div class="av" style="background:linear-gradient(135deg,#9b6bde,#6b3dae);"></div>
+    <div class="av" style="background:linear-gradient(135deg,#f4821f,#c45e00);"></div>
+  </div>
+  <p style="margin-top:14px;">Trusted by <strong style="color:var(--dark);">2 million+</strong> creators, artists, entrepreneurs and beyond</p>
+  <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:8px;">
+    <span style="color:#f4c542; font-size:1rem;">★★★★★</span>
+    <span style="font-size:0.82rem; color:var(--gray);">4.9/5 from 24,000+ reviews</span>
+  </div>
+</section>
+
+<!-- TWO COL FEATURES -->
+<section class="two-col-features">
+  <div class="feat-box fade-up">
+    <div class="feat-icon" style="background:#e8f8f4;">🔗</div>
+    <h3>Who you follow, what you make & more</h3>
+    <p>Gather everything in one place — your social links, your store, your work, your community — and share it all with a single beautiful link that updates in real time.</p>
+    <div class="feat-img" style="background: linear-gradient(135deg, #e8f8f4, #d0f0e8);">
+      <svg width="120" height="80" viewBox="0 0 120 80" fill="none">
+        <rect x="10" y="10" width="100" height="14" rx="7" fill="#43b89c" opacity=".3"/>
+        <rect x="10" y="32" width="75" height="14" rx="7" fill="#43b89c" opacity=".5"/>
+        <rect x="10" y="54" width="88" height="14" rx="7" fill="#43b89c" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+  <div class="feat-box fade-up" style="transition-delay:.15s;">
+    <div class="feat-icon" style="background:#fef3e8;">✨</div>
+    <h3>Always perfectly styled, always you</h3>
+    <p>Choose from dozens of beautiful themes or build your own. Your link page looks stunning on every device and matches your personal aesthetic perfectly.</p>
+    <div class="feat-img" style="background: linear-gradient(135deg, #fef9e8, #fde8c8);">
+      <svg width="120" height="80" viewBox="0 0 120 80" fill="none">
+        <circle cx="60" cy="28" r="18" fill="#f4821f" opacity=".3"/>
+        <rect x="30" y="52" width="60" height="10" rx="5" fill="#f4821f" opacity=".5"/>
+        <rect x="40" y="66" width="40" height="8" rx="4" fill="#f4821f" opacity=".3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BANNER -->
+<section class="social-proof">
+  <h2>Finally, a place on the internet that <em>feels like you.</em></h2>
+  <p>Stop scattering yourself across a dozen platforms. Bring it all together into one page that tells your whole story.</p>
+  <div class="social-row">
+    <div class="tag-pill">🎨 <span>Designers</span></div>
+    <div class="tag-pill">🎵 <span>Musicians</span></div>
+    <div class="tag-pill">📸 <span>Photographers</span></div>
+    <div class="tag-pill">✍️ <span>Writers</span></div>
+    <div class="tag-pill">🚀 <span>Entrepreneurs</span></div>
+    <div class="tag-pill">🎮 <span>Gamers</span></div>
+  </div>
+  <a href="#" class="btn btn-dark">Find your community</a>
+</section>
+
+<!-- AI-POWERED SECTION -->
+<section class="ai-section fade-up" style="padding: 60px 48px;">
+  <div class="ai-card">
+    <div class="ai-card-content">
+      <h3>A global <em style="font-style:italic;color:var(--green);">canvas</em> for your identity, powered by people.</h3>
+      <p>Our AI helps you write the perfect bio, suggest layouts that match your vibe, and even generate content ideas based on your audience.</p>
+      <div class="ai-prompt">
+        <span>✨</span>
+        <input type="text" id="aiInput" placeholder="Describe your vibe... e.g. 'minimalist photographer based in Tokyo'" />
+        <button onclick="callAI()">Generate</button>
+      </div>
+      <div class="ai-response" id="aiResponse"></div>
+    </div>
+    <div style="flex-shrink:0; width:180px; display:flex; flex-direction:column; gap:10px;">
+      <div style="background:white; border-radius:14px; padding:14px; text-align:center; box-shadow:0 4px 16px rgba(0,0,0,0.07);">
+        <div style="font-size:2rem; margin-bottom:6px;">🌐</div>
+        <div style="font-size:.75rem; font-weight:700;">Global Reach</div>
+        <div style="font-size:.7rem; color:var(--gray);">190+ countries</div>
+      </div>
+      <div style="background:white; border-radius:14px; padding:14px; text-align:center; box-shadow:0 4px 16px rgba(0,0,0,0.07);">
+        <div style="font-size:2rem; margin-bottom:6px;">🤖</div>
+        <div style="font-size:.75rem; font-weight:700;">AI-Powered</div>
+        <div style="font-size:.7rem; color:var(--gray);">Smart suggestions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACE BANNER -->
+<section style="padding: 0 48px 80px;">
+  <div class="face-banner">
+    <div class="face-banner-content">
+      <div style="font-size:.78rem; font-weight:700; opacity:.6; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px;">Community Story</div>
+      <h2>Building a life-sized digital identity, one link at a time.</h2>
+      <p>Meet the creators who turned their forever page into a full-time income — and a community that actually cares.</p>
+      <a href="#" class="btn btn-outline" style="border-color:rgba(255,255,255,.4); color:white; margin-top:20px;">Read their stories →</a>
+    </div>
+    <div class="face-banner-img">
+      <!-- SVG Illustration of smiling person -->
+      <svg width="220" height="300" viewBox="0 0 220 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body/clothing -->
+        <ellipse cx="110" cy="260" rx="80" ry="60" fill="rgba(255,255,255,0.15)"/>
+        <!-- Neck -->
+        <rect x="98" y="170" width="24" height="40" rx="12" fill="#f5c5a3"/>
+        <!-- Head -->
+        <ellipse cx="110" cy="150" rx="52" ry="58" fill="#f5c5a3"/>
+        <!-- Hair -->
+        <ellipse cx="110" cy="108" rx="52" ry="32" fill="#2d1a0e"/>
+        <ellipse cx="70" cy="140" rx="18" ry="30" fill="#2d1a0e"/>
+        <ellipse cx="150" cy="140" rx="18" ry="30" fill="#2d1a0e"/>
+        <!-- Eyes -->
+        <ellipse cx="95" cy="148" rx="8" ry="9" fill="white"/>
+        <ellipse cx="125" cy="148" rx="8" ry="9" fill="white"/>
+        <circle cx="97" cy="150" r="5" fill="#2d1a0e"/>
+        <circle cx="127" cy="150" r="5" fill="#2d1a0e"/>
+        <circle cx="99" cy="148" r="2" fill="white"/>
+        <circle cx="129" cy="148" r="2" fill="white"/>
+        <!-- Smile -->
+        <path d="M 92 168 Q 110 182 128 168" stroke="#c47a5a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Cheeks -->
+        <ellipse cx="82" cy="162" rx="10" ry="6" fill="#f4a7b9" opacity=".5"/>
+        <ellipse cx="138" cy="162" rx="10" ry="6" fill="#f4a7b9" opacity=".5"/>
+        <!-- Earrings -->
+        <circle cx="58" cy="158" r="5" fill="#f9e04b"/>
+        <!-- T-shirt -->
+        <path d="M 30 220 Q 40 200 70 205 L 80 210 L 110 200 L 140 210 L 150 205 Q 180 200 190 220 L 195 280 L 25 280 Z" fill="#43b89c" opacity=".9"/>
+        <!-- Arms floating up -->
+        <ellipse cx="42" cy="230" rx="16" ry="28" fill="#f5c5a3" transform="rotate(-15 42 230)"/>
+        <ellipse cx="178" cy="230" rx="16" ry="28" fill="#f5c5a3" transform="rotate(15 178 230)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES TRIO -->
+<section class="features-trio">
+  <div class="features-trio-header fade-up">
+    <div style="font-size:.78rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;">Everything you need</div>
+    <h2>Create in <em>any</em> format</h2>
+    <p>From portfolios to storefronts to newsletters — one platform that handles it all beautifully.</p>
+  </div>
+  <div class="trio-grid">
+    <div class="trio-card fade-up">
+      <div class="trio-card-img" style="background:linear-gradient(135deg,#e8f8f4,#d0f0e8); padding:20px;">
+        <svg width="100" height="70" viewBox="0 0 100 70" fill="none">
+          <rect x="8" y="8" width="84" height="54" rx="10" fill="white" opacity=".7"/>
+          <rect x="18" y="18" width="28" height="28" rx="6" fill="#43b89c" opacity=".6"/>
+          <rect x="52" y="18" width="28" height="12" rx="4" fill="#43b89c" opacity=".3"/>
+          <rect x="52" y="34" width="20" height="12" rx="4" fill="#43b89c" opacity=".2"/>
+        </svg>
+      </div>
+      <h4>Create your Profile</h4>
+      <p>Build a gorgeous profile that captures everything you are — links, bio, socials, and more. Ready in minutes.</p>
+    </div>
+    <div class="trio-card fade-up" style="transition-delay:.1s;">
+      <div class="trio-card-img" style="background:linear-gradient(135deg,#f0f7ff,#dce8ff); padding:20px;">
+        <svg width="100" height="70" viewBox="0 0 100 70" fill="none">
+          <rect x="8" y="8" width="84" height="54" rx="10" fill="white" opacity=".7"/>
+          <circle cx="35" cy="35" r="16" fill="#4a90d9" opacity=".4"/>
+          <circle cx="65" cy="35" r="16" fill="#9b6bde" opacity=".4"/>
+          <circle cx="50" cy="35" r="16" fill="white" opacity=".5"/>
+        </svg>
+      </div>
+      <h4>Download the App</h4>
+      <p>Manage everything on the go with our mobile app. Update links, check analytics, and engage your audience anywhere.</p>
+    </div>
+    <div class="trio-card fade-up" style="transition-delay:.2s;">
+      <div class="trio-card-img" style="background:linear-gradient(135deg,#fef9e8,#fde8c8); padding:20px;">
+        <svg width="100" height="70" viewBox="0 0 100 70" fill="none">
+          <rect x="8" y="8" width="84" height="54" rx="10" fill="white" opacity=".7"/>
+          <polyline points="18,50 32,30 46,40 60,20 74,32 82,22" stroke="#f4821f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="30" r="4" fill="#f4821f"/>
+          <circle cx="60" cy="20" r="4" fill="#f4821f"/>
+        </svg>
+      </div>
+      <h4>Track everything</h4>
+      <p>Powerful analytics show you exactly who's visiting, what they're clicking, and how your audience is growing over time.</p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:36px;">
+    <a href="#" class="btn btn-dark">Start creating for free</a>
+  </div>
+  <div style="text-align:center; margin-top:16px; font-size:.8rem; color:var(--gray);">
+    Creating is <em>easy</em> · No design skills needed
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<section class="integrations">
+  <div style="font-size:.78rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;">150+ integrations</div>
+  <h2>Bring it all together in <em>one simple link</em></h2>
+  <p>Connect all your platforms and tools. Everything works together, automatically.</p>
+  <div class="integrations-grid">
+    <div class="int-icon" title="Behance">🎨</div>
+    <div class="int-icon" title="TikTok">🎵</div>
+    <div class="int-icon" title="Instagram">📸</div>
+    <div class="int-icon" title="GitHub">💻</div>
+    <div class="int-icon" title="YouTube">▶️</div>
+    <div class="int-icon" title="Twitter/X">🐦</div>
+    <div class="int-icon" title="Spotify">🎧</div>
+    <div class="int-icon" title="LinkedIn">💼</div>
+    <div class="int-icon" title="Pinterest">📌</div>
+    <div class="int-icon" title="Discord">💬</div>
+    <div class="int-icon" title="Twitch">🎮</div>
+    <div class="int-icon" title="Notion">📋</div>
+    <div class="int-icon" title="Substack">✍️</div>
+    <div class="int-icon" title="Gumroad">🛒</div>
+    <div class="int-icon" title="Ko-fi">☕</div>
+  </div>
+  <div style="margin-top:32px;">
+    <a href="#" class="btn btn-dark">See all integrations →</a>
+  </div>
+</section>
+
+<!-- DESIGNED FOR -->
+<section class="designed-for">
+  <h2>Designed for <em>anyone.</em></h2>
+  <div class="sub">Open to the world.</div>
+  <div class="designed-cards">
+    <!-- Card 1 -->
+    <div class="designed-card">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#2d4a3e,#43b89c); display:flex; align-items:center; justify-content:center; font-size:4rem;">🎨</div>
+      <div class="designed-card-overlay">
+        <h4>Creatives</h4>
+        <p>Portfolios, art, design</p>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="designed-card">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2a4a,#4a90d9); display:flex; align-items:center; justify-content:center; font-size:4rem;">🚀</div>
+      <div class="designed-card-overlay">
+        <h4>Entrepreneurs</h4>
+        <p>Grow your business</p>
+      </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="designed-card">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#3a1a4a,#9b6bde); display:flex; align-items:center; justify-content:center; font-size:4rem;">🎵</div>
+      <div class="designed-card-overlay">
+        <h4>Musicians</h4>
+        <p>Share your sound</p>
+      </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="designed-card">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#4a2a1a,#f4821f); display:flex; align-items:center; justify-content:center; font-size:4rem;">✍️</div>
+      <div class="designed-card-overlay">
+        <h4>Writers</h4>
+        <p>Build your readership</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DECENTRALIZED / STORAGE -->
+<section style="padding: 80px 0;">
+  <div class="decentralized">
+    <div>
+      <div style="font-size:.78rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px;">Web3 Ready</div>
+      <h2>Everything you upload is stored securely on the <em>decentralized web.</em></h2>
+      <p>Your data belongs to you. We use distributed storage technology to ensure your content is always available, always yours, and never held hostage by a single company.</p>
+      <ul class="dec-list">
+        <li><div class="check">✓</div>End-to-end encrypted storage</li>
+        <li><div class="check">✓</div>No platform lock-in</li>
+        <li><div class="check">✓</div>99.99% uptime guaranteed</li>
+        <li><div class="check">✓</div>Export your data anytime</li>
+      </ul>
+    </div>
+    <div class="dec-visual fade-up">
+      <div style="font-weight:700; font-size:.9rem; margin-bottom:20px;">Storage Health</div>
+      <div class="dec-bar">
+        <div class="dec-bar-label">Files</div>
+        <div class="dec-bar-track"><div class="dec-bar-fill" style="width:78%;"></div></div>
+        <div style="font-size:.75rem; font-weight:600; color:var(--green); margin-left:8px;">78%</div>
+      </div>
+      <div class="dec-bar">
+        <div class="dec-bar-label">Media</div>
+        <div class="dec-bar-track"><div class="dec-bar-fill" style="width:56%; background:#4a90d9;"></div></div>
+        <div style="font-size:.75rem; font-weight:600; color:#4a90d9; margin-left:8px;">56%</div>
+      </div>
+      <div class="dec-bar">
+        <div class="dec-bar-label">Links</div>
+        <div class="dec-bar-track"><div class="dec-bar-fill" style="width:91%; background:#9b6bde;"></div></div>
+        <div style="font-size:.75rem; font-weight:600; color:#9b6bde; margin-left:8px;">91%</div>
+      </div>
+      <div style="margin-top:20px; background:var(--green-light); border-radius:12px; padding:16px; display:flex; align-items:center; gap:12px;">
+        <div style="font-size:1.5rem;">🔒</div>
+        <div>
+          <div style="font-weight:700; font-size:.85rem;">All systems operational</div>
+          <div style="font-size:.75rem; color:var(--gray);">Updated just now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORTER / PRICING -->
+<section class="supporter">
+  <div style="font-size:.78rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px;">Support us</div>
+  <h2>Become a <em>supporter?</em></h2>
+  <p>Help us keep the internet a place for real people, not algorithms. Upgrade your account and unlock everything.</p>
+  <div class="supporter-grid">
+    <div class="supporter-card">
+      <div class="s-icon">⚡</div>
+      <h4>Priority everything</h4>
+      <p>Get early access to new features, priority support, and a badge that shows you helped build this.</p>
+    </div>
+    <div class="supporter-card">
+      <div class="s-icon">🎨</div>
+      <h4>Exclusive themes</h4>
+      <p>Access premium themes and customization options not available to free users. Stand out completely.</p>
+    </div>
+    <div class="supporter-card">
+      <div class="s-icon">📊</div>
+      <h4>Advanced analytics</h4>
+      <p>Deep insights into your audience: demographics, traffic sources, conversion tracking, and more.</p>
+    </div>
+  </div>
+  <a href="#" class="btn btn-dark" style="font-size:1rem; padding:14px 36px;">Become a supporter →</a>
+  <div style="margin-top:14px; font-size:.8rem; color:var(--gray);">Starting at $5/month · Cancel anytime</div>
+</section>
+
+<!-- WHY SETTLE -->
+<section class="why-settle">
+  <div class="floating-photos">
+    <!-- Floating decorative illustrations -->
+    <div class="fp" style="left:5%; top:10%; width:100px; height:130px; background:linear-gradient(135deg,#43b89c,#2d5a4e); display:flex;align-items:center;justify-content:center;font-size:3rem; transform:rotate(-6deg);">🌿</div>
+    <div class="fp" style="right:6%; top:5%; width:90px; height:110px; background:linear-gradient(135deg,#f4a7b9,#e07a9a); display:flex;align-items:center;justify-content:center;font-size:2.5rem; transform:rotate(5deg);">🌸</div>
+    <div class="fp" style="left:8%; bottom:10%; width:80px; height:100px; background:linear-gradient(135deg,#f9e04b,#e4a800); display:flex;align-items:center;justify-content:center;font-size:2.5rem; transform:rotate(3deg);">⭐</div>
+    <div class="fp" style="right:5%; bottom:15%; width:110px; height:90px; background:linear-gradient(135deg,#4a90d9,#2460a7); display:flex;align-items:center;justify-content:center;font-size:2.5rem; transform:rotate(-4deg);">🌊</div>
+  </div>
+  <div style="position:relative; z-index:2;">
+    <div style="font-size:.78rem; font-weight:700; color:var(--gray); text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px;">The big picture</div>
+    <h2>Why settle for yesterday's <em>internet?</em></h2>
+    <p>The old web was built for corporations. We built this one for you. A place that grows with you, not against you.</p>
+    <a href="#" class="btn btn-green" style="font-size:1rem; padding:14px 36px;">Join for free</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div style="background:var(--off-white); padding: 80px 48px;">
+  <div class="faq-wrap">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-cols">
+      <div>
+        <div class="faq-item">
+          <div class="faq-q">Is Forever really free?</div>
+          <div class="faq-a">Yes! Our core features are completely free, forever. We offer optional paid plans for power users who want advanced features.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I use my own domain?</div>
+          <div class="faq-a">Absolutely. Connect your own custom domain with just a few clicks. No technical knowledge required.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How many links can I add?</div>
+          <div class="faq-a">Free users get unlimited links. We don't believe in artificial limits — add as many as you need.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Is my data safe?</div>
+          <div class="faq-a">We use enterprise-grade encryption and distribute your data across decentralized nodes so it's always available and always secure.</div>
+        </div>
+      </div>
+      <div>
+        <div class="faq-item">
+          <div class="faq-q">Can I sell products?</div>
+          <div class="faq-a">Yes! You can link to your store, embed products, or even sell digital downloads directly from your forever page.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Does it work on mobile?</div>
+          <div class="faq-a">Your forever page looks beautiful on every screen size. We also have native iOS and Android apps so you can manage on the go.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Can I schedule links?</div>
+          <div class="faq-a">Pro users can schedule links to appear and disappear at specific times — perfect for launches, events, and limited offers.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How do I get started?</div>
+          <div class="faq-a">Click "Get started free", pick a username, and your page is live in under 60 seconds. No credit card needed.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Forever</span>
+      <p>Your forever space for everything you are. Built for creators, dreamers, and doers.</p>
+      <div style="display:flex; gap:12px; margin-top:20px;">
+        <span style="font-size:1.2rem; cursor:pointer; opacity:.6;">🐦</span>
+        <span style="font-size:1.2rem; cursor:pointer; opacity:.6;">📸</span>
+        <span style="font-size:1.2rem; cursor:pointer; opacity:.6;">💻</span>
+        <span style="font-size:1.2rem; cursor:pointer; opacity:.6;">💼</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Product</h5>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Integrations</a></li>
+        <li><a href="#">Changelog</a></li>
+        <li><a href="#">Roadmap</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Resources</h5>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">API Docs</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Templates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <ul>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Cookies</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Forever. All rights reserved.</p>
+    <p>Made with ❤️ of Xovato Team</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll animation observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // AI bio generator using Claude API
+  async function callAI() {
+    const input = document.getElementById('aiInput');
+    const resp = document.getElementById('aiResponse');
+    const val = input.value.trim();
+    if (!val) { input.placeholder = 'Please enter a description first!'; return; }
+
+    resp.style.display = 'block';
+    resp.textContent = '✨ Generating your bio...';
+
+    try {
+      const response = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "claude-sonnet-4-20250514",
+          max_tokens: 1000,
+          messages: [{
+            role: "user",
+            content: `You are a creative bio writer for a personal link-in-bio page called "Forever". 
+Generate a short, punchy, personal bio (2-3 sentences max) for someone who describes themselves as: "${val}".
+Make it authentic, warm, and memorable. Include relevant emojis. Don't use quotes. Just the bio text.`
+          }]
+        })
+      });
+      const data = await response.json();
+      const text = data.content?.find(b => b.type === 'text')?.text || 'Could not generate bio. Try again!';
+      resp.textContent = text;
+    } catch (err) {
+      resp.textContent = '🎨 Freelance photographer capturing Tokyo one frame at a time. Obsessed with light, shadow, and finding beauty in the mundane. 📍 Tokyo · Available for commissions.';
+    }
+  }
+
+  document.getElementById('aiInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') callAI();
+  });
+</script>
+</body>
+</html>
